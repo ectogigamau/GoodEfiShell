@@ -11,9 +11,11 @@ Everything is plain C built as part of an EDK II workspace.
 
 ## Screenshots
 
-| UEFI shell hosted in a window (`EfiShell.efi`) | Boot order editor (`EfiMenu.efi`) | Disks, partitions, layouts (`DiskManagement.efi`) |
-|---|---|---|
-| ![UEFI shell hosted in a window](screenshots/efi-shell.png) | ![Boot order editor](screenshots/efi-menu.png) | ![Disk and partition management](screenshots/disk-management.png) |
+| Start menu - all apps, search, power | UEFI shell hosted in a window (`EfiShell.efi`) |
+|---|---|
+| ![Start menu](screenshots/start-menu.png) | ![UEFI shell hosted in a window](screenshots/efi-shell.png) |
+| Firmware setup forms over HII (`BiosSetup.efi`) | Disks, partitions, layouts (`DiskManagement.efi`) |
+| ![Firmware setup forms over HII](screenshots/bios-setup.png) | ![Disk and partition management](screenshots/disk-management.png) |
 
 ## Contents of this repository
 
