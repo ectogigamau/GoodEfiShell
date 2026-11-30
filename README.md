@@ -1,6 +1,6 @@
 # GoodEfiShell
 
-A graphical desktop environment for UEFI (EDK II). It boots straight from the
+A graphical desktop environment (GDE or GUI) for UEFI (EDK II). It boots straight from the
 firmware shell into a windowed desktop: a compositor with wallpapers, movable,
 resizable and maximizable windows, a taskbar with live app indicators and a
 set of built-in applications - all drawn through a custom lightweight UI
