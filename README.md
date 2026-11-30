@@ -9,6 +9,12 @@ runtime required.
 
 Everything is plain C built as part of an EDK II workspace.
 
+## Screenshots
+
+| UEFI shell hosted in a window (`EfiShell.efi`) | Boot order editor (`EfiMenu.efi`) | Disks, partitions, layouts (`DiskManagement.efi`) |
+|---|---|---|
+| ![UEFI shell hosted in a window](screenshots/efi-shell.png) | ![Boot order editor](screenshots/efi-menu.png) | ![Disk and partition management](screenshots/disk-management.png) |
+
 ## Contents of this repository
 
 | Path | Description |
