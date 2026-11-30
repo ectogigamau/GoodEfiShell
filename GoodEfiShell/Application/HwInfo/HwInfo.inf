@@ -1,0 +1,76 @@
+## @file
+#  HwInfo - Windows 11 style device inspector for the GoodEfiShell desktop.
+#  Browses memory/SPD, PCI, USB, block, file system, video, network, input,
+#  platform service, SMBIOS and raw handle/protocol data through the
+#  installed UEFI protocols.  The PCI page includes a raw config-space
+#  viewer and byte editor driven through EFI_PCI_IO_PROTOCOL.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HwInfo
+  FILE_GUID                      = 6a1e0d83-42cb-4f7a-9d55-27b8c40a1f62
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  HwInfo.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiDevicePathProtocolGuid                      ## CONSUMES
+  gEfiDevicePathToTextProtocolGuid                ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiBlockIoProtocolGuid                         ## CONSUMES
+  gEfiDiskInfoProtocolGuid                        ## CONSUMES
+  gEfiPciIoProtocolGuid                           ## CONSUMES
+  gEfiUsbIoProtocolGuid                           ## CONSUMES
+  gEfiGraphicsOutputProtocolGuid                  ## CONSUMES
+  gEfiSimpleNetworkProtocolGuid                   ## CONSUMES
+  gEfiIp4Config2ProtocolGuid                      ## CONSUMES
+  gEfiSimpleTextInProtocolGuid                    ## CONSUMES
+  gEfiSimpleTextInputExProtocolGuid               ## CONSUMES
+  gEfiSimplePointerProtocolGuid                   ## CONSUMES
+  gEfiAbsolutePointerProtocolGuid                 ## CONSUMES
+  gEfiSerialIoProtocolGuid                        ## CONSUMES
+  gEfiRealTimeClockArchProtocolGuid               ## CONSUMES
+  gEfiWatchdogTimerArchProtocolGuid               ## CONSUMES
+  gEfiResetArchProtocolGuid                       ## CONSUMES
+  gEfiMetronomeArchProtocolGuid                   ## CONSUMES
+  gEfiFirmwareVolumeBlockProtocolGuid             ## CONSUMES
+  gEfiSmbiosProtocolGuid                          ## CONSUMES
+  gEfiCpuArchProtocolGuid                         ## CONSUMES
+  gEfiCpuIo2ProtocolGuid                          ## CONSUMES
+  gEfiTimerArchProtocolGuid                       ## CONSUMES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES
+  gEfiDriverBindingProtocolGuid                   ## CONSUMES
+  gEfiComponentName2ProtocolGuid                  ## CONSUMES
+
+[Guids]
+  gGoodEfiUiProtocolGuid                            ## CONSUMES ## GUID
+  gEfiFileSystemInfoGuid                          ## CONSUMES ## GUID
+  gEfiDiskInfoIdeInterfaceGuid                    ## CONSUMES ## GUID
+  gEfiDiskInfoScsiInterfaceGuid                   ## CONSUMES ## GUID
+  gEfiDiskInfoUsbInterfaceGuid                    ## CONSUMES ## GUID
+  gEfiDiskInfoAhciInterfaceGuid                   ## CONSUMES ## GUID
+  gEfiDiskInfoNvmeInterfaceGuid                   ## CONSUMES ## GUID
+  gEfiDiskInfoUfsInterfaceGuid                    ## CONSUMES ## GUID
+  gEfiDiskInfoSdMmcInterfaceGuid                  ## CONSUMES ## GUID

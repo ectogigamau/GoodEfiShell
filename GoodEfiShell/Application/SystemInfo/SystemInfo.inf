@@ -1,0 +1,31 @@
+## @file
+#  System Information - GoodEfiShell demo application: CPUID, memory map and
+#  firmware information in a Windows 11 style window.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SystemInfo
+  FILE_GUID                      = 2b58c7d4-90e3-4a16-b7f2-38d9c504e6b1
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  SystemInfo.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib

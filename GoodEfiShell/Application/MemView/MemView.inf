@@ -1,0 +1,31 @@
+## @file
+#  MemView - GUI memory viewer (hex dump + UEFI memory map) for GoodEfiShell.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MemView
+  FILE_GUID                      = e48a140c-81f8-43a2-9c91-29586d835721
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  MemView.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib

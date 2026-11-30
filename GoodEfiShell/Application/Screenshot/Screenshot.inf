@@ -1,0 +1,35 @@
+## @file
+#  Screenshot - saves the current screen to a BMP file on the first
+#  filesystem. Launched from the GoodEfiShell Start menu or by Ctrl+Alt+S.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Screenshot
+  FILE_GUID                      = 3d9e52a7-8c41-4f6b-92d5-6ae0b7c14f88
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  Screenshot.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  PrintLib
+  MemoryAllocationLib
+
+[Protocols]
+  gEfiGraphicsOutputProtocolGuid                ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid              ## CONSUMES
+  gEfiLoadedImageProtocolGuid                   ## CONSUMES

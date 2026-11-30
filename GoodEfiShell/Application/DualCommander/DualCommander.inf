@@ -1,0 +1,42 @@
+## @file
+#  DualCommander - Total Commander style two-pane file manager for
+#  GoodEfiShell (browse, copy, move, rename, delete, quick view, F4 edit
+#  via TextEditor.efi).
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DualCommander
+  FILE_GUID                      = 3d59a4c2-9e17-4b88-8f2a-0c64d71b5930
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  DualCommander.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES
+
+[Guids]
+  gEfiFileInfoGuid                                ## CONSUMES ## GUID
+  gEfiFileSystemInfoGuid                          ## CONSUMES ## GUID

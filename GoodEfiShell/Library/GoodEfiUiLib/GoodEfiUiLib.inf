@@ -1,0 +1,34 @@
+## @file
+#  GoodEfiUiLib - application helper library for the GoodEfiUiProtocol GUI API:
+#  protocol connection, window bootstrap, 2D drawing and bitmap text.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = GoodEfiUiLib
+  FILE_GUID                      = 7d24a5c8-91b3-4f6e-8c42-31e9d0a7b564
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = GoodEfiUiLib|UEFI_APPLICATION
+
+[Sources]
+  UiLib.c
+  UiGraphics.c
+  UiLayout.c
+  UiText.c
+  GoodEfiAssets.c
+  GoodEfiFontData.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  BaseMemoryLib
+  UefiBootServicesTableLib
+
+[Guids]
+  gGoodEfiUiProtocolGuid

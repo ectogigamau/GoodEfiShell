@@ -1,0 +1,46 @@
+## @file
+#  EfiMenu - BIOS Setup style configuration utility for the GoodEfiShell
+#  desktop. Edits the BootOrder/Boot####/Timeout variables, programs the
+#  real time clock, reports Secure Boot state and lets the user browse,
+#  dump and delete any EFI variable through runtime services.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = EfiMenu
+  FILE_GUID                      = 7c4b9f21-8d3a-4e6b-b1c7-5a92d80e4f31
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  EfiMenu.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiDevicePathToTextProtocolGuid                ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+
+[Guids]
+  gGoodEfiUiProtocolGuid                            ## CONSUMES ## GUID
+  gEfiGlobalVariableGuid                          ## CONSUMES ## GUID
+  gEfiImageSecurityDatabaseGuid                   ## CONSUMES ## GUID
+  gGoodEfiEfiMenuDemoGuid                           ## CONSUMES ## GUID

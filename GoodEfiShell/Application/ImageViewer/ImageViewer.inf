@@ -1,0 +1,44 @@
+## @file
+#  ImageViewer - GUI picture viewer (BMP / PNG / JPEG) for GoodEfiShell.
+#  Self-contained decoders: inflate + PNG, BMP (RGB/RLE/BITFIELDS),
+#  baseline JPEG. Opens via LoadOptions paths from DualCommander and
+#  File Explorer.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ImageViewer
+  FILE_GUID                      = 73aa8135-331c-41e7-a16d-068a0dfa397b
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  ImageViewer.c
+  ImgDec.c
+  ImgJpeg.c
+  ImgDec.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES
+
+[Guids]
+  gEfiFileInfoGuid                                ## CONSUMES ## GUID

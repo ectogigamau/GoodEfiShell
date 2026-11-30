@@ -1,0 +1,41 @@
+## @file
+#  BiosSetup - GUI BIOS configuration app for GoodEfiShell. Lists every HII
+#  form set that has a ConfigAccess driver, parses its IFR opcodes and lets
+#  the user walk and change the options (one-of / checkbox / numeric / string
+#  / actions) through the driver callback and ConfigAccess protocol, the same
+#  way SetupBrowserDxe does.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BiosSetup
+  FILE_GUID                      = a8be0b98-18ad-4298-ac7c-8e2bfdbc74be
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  BiosSetup.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiHiiDatabaseProtocolGuid                     ## CONSUMES
+  gEfiHiiStringProtocolGuid                       ## CONSUMES
+  gEfiHiiConfigAccessProtocolGuid                 ## CONSUMES

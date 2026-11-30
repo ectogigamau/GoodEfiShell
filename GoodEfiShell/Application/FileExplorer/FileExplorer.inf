@@ -1,0 +1,37 @@
+## @file
+#  File Explorer - GoodEfiShell demo application: browses FAT volumes and
+#  launches .efi programs through the shell.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FileExplorer
+  FILE_GUID                      = 3e9c48b2-5d17-4a63-b8e0-91f4d6c23a57
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  FileExplorer.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  PrintLib
+  DebugLib
+  DevicePathLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES

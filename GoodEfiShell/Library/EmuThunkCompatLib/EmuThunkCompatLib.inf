@@ -1,0 +1,35 @@
+## @file
+#  EmuThunkLib instance that boots on both the EmulatorPkg host and real UEFI.
+#
+#  Replaces EmulatorPkg's DxeEmuLib, whose constructor ASSERTs on the
+#  gEmuThunkProtocolGuid HOB; that HOB only exists under WinHost, so the
+#  original instance crashes every image on QEMU/OVMF before its entry
+#  point. This instance probes for the HOB and simply leaves gEmuThunk
+#  NULL when it is absent (all in-tree consumers are NULL-safe).
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = EmuThunkCompatLib
+  FILE_GUID                      = 7f2a5c31-9d84-4b6a-b1e5-2c47d80a6f19
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = EmuThunkLib|DXE_CORE DXE_RUNTIME_DRIVER DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION
+  CONSTRUCTOR                    = DxeEmuLibConstructor
+
+[Sources]
+  EmuThunkCompatLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  EmulatorPkg/EmulatorPkg.dec
+
+[LibraryClasses]
+  HobLib
+  DebugLib
+  BaseMemoryLib
+
+[Protocols]
+  gEmuThunkProtocolGuid                       # CONSUMED

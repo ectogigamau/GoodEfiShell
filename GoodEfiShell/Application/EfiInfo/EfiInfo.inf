@@ -1,0 +1,105 @@
+## @file
+#  EfiInfo - read-only firmware information viewer for the GoodEfiShell
+#  desktop. Shows boot load options (BootOrder/Boot####/SysPrep/Driver),
+#  a matrix of well-known EFI protocols with per-handle descriptions, the
+#  Secure Boot state variables and parsed PK/KEK/db/dbx/dbt/dbr signature
+#  databases, all SMBIOS records, the list of loaded EFI drivers/images
+#  (Component Name, origin path, memory type, load options), the ACPI tables
+#  (RSDP, RSDT/XSDT and every referenced table, with F6 export of the raw
+#  tables to \acpi) and the flattened device tree (or the configuration
+#  tables when no FDT is published). Never writes variables; the only output
+#  is the ACPI export.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = EfiInfo
+  FILE_GUID                      = 2d8e4a63-91f5-4c78-a0b3-6e15c72d9845
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  EfiInfo.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiDevicePathProtocolGuid                      ## CONSUMES
+  gEfiDevicePathToTextProtocolGuid                ## CONSUMES
+  gEfiDevicePathFromTextProtocolGuid              ## CONSUMES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES
+  gEfiLoadedImageDevicePathProtocolGuid           ## CONSUMES
+  gEfiDriverBindingProtocolGuid                   ## CONSUMES
+  gEfiComponentName2ProtocolGuid                  ## CONSUMES
+  gEfiComponentNameProtocolGuid                   ## CONSUMES
+  gEfiFirmwareVolumeBlockProtocolGuid             ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiBlockIoProtocolGuid                         ## CONSUMES
+  gEfiDiskInfoProtocolGuid                        ## CONSUMES
+  gEfiPciIoProtocolGuid                           ## CONSUMES
+  gEfiPciRootBridgeIoProtocolGuid                 ## CONSUMES
+  gEfiUsbIoProtocolGuid                           ## CONSUMES
+  gEfiGraphicsOutputProtocolGuid                  ## CONSUMES
+  gEfiSimpleNetworkProtocolGuid                   ## CONSUMES
+  gEfiIp4Config2ProtocolGuid                      ## CONSUMES
+  gEfiSimpleTextInProtocolGuid                    ## CONSUMES
+  gEfiSimpleTextInputExProtocolGuid               ## CONSUMES
+  gEfiSimplePointerProtocolGuid                   ## CONSUMES
+  gEfiAbsolutePointerProtocolGuid                 ## CONSUMES
+  gEfiSerialIoProtocolGuid                        ## CONSUMES
+  gEfiRealTimeClockArchProtocolGuid               ## CONSUMES
+  gEfiWatchdogTimerArchProtocolGuid               ## CONSUMES
+  gEfiResetArchProtocolGuid                       ## CONSUMES
+  gEfiMetronomeArchProtocolGuid                   ## CONSUMES
+  gEfiTimerArchProtocolGuid                       ## CONSUMES
+  gEfiCpuArchProtocolGuid                         ## CONSUMES
+  gEfiCpuIo2ProtocolGuid                          ## CONSUMES
+  gEfiMpServiceProtocolGuid                       ## CONSUMES
+  gEfiVariableArchProtocolGuid                    ## CONSUMES
+  gEfiVariableWriteArchProtocolGuid               ## CONSUMES
+  gEfiSmbiosProtocolGuid                          ## CONSUMES
+  gEfiUnicodeCollation2ProtocolGuid               ## CONSUMES
+  gEfiDecompressProtocolGuid                      ## CONSUMES
+
+[Guids]
+  gGoodEfiUiProtocolGuid                            ## CONSUMES ## GUID
+  gEfiGlobalVariableGuid                          ## CONSUMES ## GUID
+  gEfiImageSecurityDatabaseGuid                   ## CONSUMES ## GUID
+  gEfiCertX509Guid                                ## CONSUMES ## GUID
+  gEfiCertSha1Guid                                ## CONSUMES ## GUID
+  gEfiCertSha224Guid                              ## CONSUMES ## GUID
+  gEfiCertSha256Guid                              ## CONSUMES ## GUID
+  gEfiCertSha384Guid                              ## CONSUMES ## GUID
+  gEfiCertSha512Guid                              ## CONSUMES ## GUID
+  gEfiCertRsa2048Guid                             ## CONSUMES ## GUID
+  gEfiCertRsa2048Sha1Guid                         ## CONSUMES ## GUID
+  gEfiCertRsa2048Sha256Guid                       ## CONSUMES ## GUID
+  gEfiCertX509Sha256Guid                          ## CONSUMES ## GUID
+  gEfiCertX509Sha384Guid                          ## CONSUMES ## GUID
+  gEfiCertX509Sha512Guid                          ## CONSUMES ## GUID
+  gEfiCertPkcs7Guid                               ## CONSUMES ## GUID
+  gFdtTableGuid                                   ## CONSUMES ## GUID
+  gEfiSmbiosTableGuid                             ## CONSUMES ## GUID
+  gEfiSmbios3TableGuid                            ## CONSUMES ## GUID
+  gEfiAcpi20TableGuid                             ## CONSUMES ## GUID
+  gEfiAcpi10TableGuid                             ## CONSUMES ## GUID
+  gEfiFileSystemInfoGuid                          ## CONSUMES ## GUID
+  gEfiDxeServicesTableGuid                        ## CONSUMES ## GUID

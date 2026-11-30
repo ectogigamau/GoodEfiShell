@@ -1,0 +1,26 @@
+## @file
+#  GoodEfiShell package: a Windows 11 style graphical shell for UEFI and the
+#  GoodEfiUiProtocol GUI API used by EFI applications.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010500
+  PACKAGE_NAME                   = GoodEfiShellPkg
+  PACKAGE_GUID                   = 3c6f2a91-8b44-4a2d-9e17-52f0a6c4d8b1
+  PACKAGE_VERSION                = 1.0
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  ##  @libraryclass  Application-side helpers for the GoodEfiUiProtocol GUI API.
+  GoodEfiUiLib|Include/UiLib.h
+
+[Guids]
+  ## Protocol GUID of the GoodEfiUiProtocol GUI API installed by GoodEfiShell.efi.
+  gGoodEfiUiProtocolGuid = { 0x9f1b2c4d, 0x5e6a, 0x47b8, { 0x9c, 0x0d, 0x3a, 0x5f, 0x7e, 0x91, 0xb2, 0xc3 } }
+
+  ## Vendor namespace for the EfiMenu demo variable written on the Variables page.
+  gGoodEfiEfiMenuDemoGuid = { 0x8d9e3c47, 0x5b2a, 0x4f16, { 0xa3, 0xc8, 0x6e, 0x71, 0x05, 0xd9, 0x4b, 0x2f } }

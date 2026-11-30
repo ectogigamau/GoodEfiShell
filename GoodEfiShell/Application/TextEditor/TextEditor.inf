@@ -1,0 +1,39 @@
+## @file
+#  TextEditor - GUI text file editor (open/edit/save, LF/CRLF, ANSI/UTF-16LE)
+#  for GoodEfiShell.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TextEditor
+  FILE_GUID                      = 8b7f2d61-4c9a-4e05-b3d7-6a19e5c84f02
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  TextEditor.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  PrintLib
+  MemoryAllocationLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES
+
+[Guids]
+  gEfiFileInfoGuid                                ## CONSUMES ## GUID

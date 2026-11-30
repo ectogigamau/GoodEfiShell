@@ -1,0 +1,54 @@
+## @file
+#  EfiShell - runs the real EDK2 UEFI Shell (Shell.efi) inside a GoodEfiShell
+#  window. The window is a text grid backed by a pseudo console
+#  (SimpleTextOut/SimpleTextIn/SimpleTextInEx) that this application installs
+#  in place of the firmware console while the shell runs, so Shell.efi needs no
+#  changes at all. Keystrokes come from the desktop, the desktop is pumped from
+#  the keystroke read, and the shell's output is painted into the grid with a
+#  scrollback buffer. Shell.efi is loaded from \efishell on the volume this
+#  application was started from.
+#
+#  Copyright (c) GoodEfiShell project. SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = EfiShell
+  FILE_GUID                      = 8b4f2c71-5d09-4a6e-93c8-1f7b2d46a059
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  EfiShell.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  GoodEfiShell/GoodEfiShellPkg.dec
+
+[LibraryClasses]
+  CompilerIntrinsicsLib
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  PrintLib
+  MemoryAllocationLib
+  UefiLib
+  GoodEfiUiLib
+
+[Protocols]
+  gEfiSimpleTextOutProtocolGuid                   ## SOMETIMES_PRODUCES
+  gEfiSimpleTextInProtocolGuid                    ## SOMETIMES_PRODUCES
+  gEfiSimpleTextInputExProtocolGuid               ## SOMETIMES_PRODUCES
+  gEfiLoadedImageProtocolGuid                     ## CONSUMES
+  gEfiLoadedImageDevicePathProtocolGuid           ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid                ## CONSUMES
+  gEfiShellProtocolGuid                           ## CONSUMES
+
+[Guids]
+  gGoodEfiUiProtocolGuid                            ## CONSUMES ## GUID
+  gEfiFileInfoGuid                                ## CONSUMES ## GUID
